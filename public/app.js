@@ -597,6 +597,14 @@ function configureAppForAuthMode(
       !(mode === "STAFF" && state.actor?.staff_id && ["ADMIN", "SUPERVISOR", "STAFF"].includes(role)),
     );
   }
+  const fGroupRankingLink = $("#fGroupRankingLink");
+  if (fGroupRankingLink) {
+    const role = String(state.actor?.role ?? "").toUpperCase();
+    fGroupRankingLink.classList.toggle(
+      "hidden",
+      !(mode === "STAFF" && state.actor?.staff_id && ["ADMIN", "SUPERVISOR"].includes(role)),
+    );
+  }
 
   /*
    * Review/Unsend badges are populated by Dashboard-oriented

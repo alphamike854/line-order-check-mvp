@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>จัดอันดับเลขชุด F · LOC</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;color:#172537;background:#f4f6f9}
+*{box-sizing:border-box}body{margin:0}.shell{max-width:1180px;margin:auto;padding:24px 14px 64px}
+h1{font-size:1.65rem;margin:.35rem 0}h2{font-size:1.07rem;margin:0 0 12px}
+header,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.panel{padding:16px;background:white;border:1px solid #dbe3ec;border-radius:12px;margin:13px 0}
+.muted,small{color:#61738b}.hidden{display:none!important}.error{color:#a22020}
+.notice{background:#f3f6fb;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:.88rem}
+.controls,.checks{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:6px 10px;background:#f1f5f9;border-radius:7px}
+button,input,select{font:inherit}button{padding:7px 12px;background:white;border:1px solid #aabacf;border-radius:8px;cursor:pointer}
+button.primary{background:#15528b;color:white;border-color:#15528b}button:disabled{opacity:.5;cursor:not-allowed}
+input[type=password]{padding:8px;max-width:280px}select{padding:7px;border-radius:7px}a{color:#15528b}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:450px}
+th,td{border-bottom:1px solid #e1e8f0;padding:9px 8px;text-align:left;font-size:.9rem}
+th{background:#f8fafc}.num{text-align:right;font-variant-numeric:tabular-nums}
+.details{background:#f6f9fc;border-radius:9px;padding:12px;margin-top:12px}
+.output{font-weight:700;font-size:1.13rem;white-space:pre-wrap;word-break:break-word}
+@media(max-width:680px){.shell{padding:12px 8px 40px}.panel{padding:11px}th,td{font-size:.8rem;padding:8px 5px}}
+</style>
+</head>
+<body><main class="shell">
+<header><div><small>LINE ORDER CHECK · Personal Staff ADMIN / SUPERVISOR</small><h1>จัดอันดับเลขชุด F</h1><small>หมวด F เท่านั้น · เลข 6 กลับและ 3 กลับ · เรียงยอดออเดอร์รวมมากไปน้อย</small></div><a href="/">หน้าหลัก</a></header>
+<section id="loginPanel" class="panel"><h2>เข้าสู่ระบบ</h2><p class="muted">ใช้ Personal Staff Key สำหรับ ADMIN / SUPERVISOR เท่านั้น</p><form id="loginForm" class="controls"><input id="accessKey" type="password" autocomplete="current-password" aria-label="Personal Staff Key" required><button class="primary" type="submit">เข้าสู่เมนู</button></form></section>
+<div id="workspace" class="hidden">
+  <section class="panel"><div class="row"><h2>กลุ่มสรุปที่ต้องการดู</h2><button id="refresh" type="button" class="primary">อัปเดตยอด</button></div><div id="groups" class="checks"></div><p id="coverage" class="notice" role="status"></p></section>
+  <section class="panel"><div class="row"><h2>อันดับเลขชุดหมวด F</h2><span id="summaryMeta" class="muted"></span></div><div id="summaryTable" class="table-wrap"></div></section>
+  <section id="detailPanel" class="panel hidden"><div class="row"><h2 id="detailTitle"></h2><button id="closeDetails" type="button">ปิดรายละเอียด</button></div><div id="detailTable" class="table-wrap"></div>
+    <div class="details"><h2>ข้อความส่ง LINE (แบบร่าง)</h2><div class="controls"><label for="roundingLevel">ระดับปัดลง:</label><select id="roundingLevel"><option value="100">100</option><option value="500">500</option><option value="1000">1,000</option><option value="1500">1,500</option><option value="2000">2,000</option><option value="3000">3,000</option><option value="5000">5,000</option></select></div><p id="draftInfo" class="muted"></p><div class="row"><span id="draftLine" class="output"></span><button id="copyDraft" class="primary" type="button" disabled>คัดลอกร่าง</button></div><p class="notice">ข้อความนี้ใช้ยอดออเดอร์รวมเพื่ออ้างอิงเท่านั้น <strong>ยังไม่ได้ตรวจยอดที่ตัดได้จริง ยังไม่ได้ยืนยันการตัดยอด และไม่ได้บันทึกการโอน</strong> ห้ามถือเป็นหลักฐานการตีออกสำเร็จ</p></div>
+  </section>
+</div><p id="status" role="status" class="muted"></p>
+</main><script type="module" src="/f-group-ranking.js"></script></body></html>
