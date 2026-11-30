@@ -2192,9 +2192,11 @@ function normalizePhaseBWidthAwareQuantityGrammar(text) {
         // - with an active quantity => previous segment
         // - without one            => terminal/new quantity
         if (pending.length) {
+          // An explicit quantity on this line closes bare
+          // codes immediately preceding it, even when an
+          // earlier completed assignment had another quantity.
           const pendingQuantity =
-            activeQuantity
-            || quantity;
+            quantity;
 
           if (
             !emitPending(
