@@ -717,6 +717,16 @@ export async function completeLineQStashIngressEvent(
     throw new Error("QSTASH_INGRESS_LEDGER_HINT_MISSING");
   }
 
+  // A signed, ledger-enrolled delivery may arrive after its closed Round
+  // was explicitly retired and purged. The authoritative claim has already
+  // rejected it. Terminal ACK avoids an endless QStash retry of discarded work.
+  // Do not ACK merely because a ledger row is missing, on transient failures,
+  // or when the rejection reason is not the authoritative retired-Round fence.
+  if (result?.skipped === "RETIRED_ROUND"
+      && result?.reason === "ROUND_RETIRED") {
+    return;
+  }
+
   if (result?.status === "IGNORED"
       || ["RETIRED_ROUND", "INGRESS_NOT_OPEN_AT_EVENT_TIME",
           "MIRROR_DESTINATION_INGESTION_DENIED"].includes(result?.skipped)) {
