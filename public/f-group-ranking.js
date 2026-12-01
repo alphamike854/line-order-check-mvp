@@ -41,13 +41,14 @@ function renderCoverage(data){
 }
 function renderSummary(){
   const root=$('summaryTable');root.replaceChildren();
-  const {table,body}=buildTable([['อันดับ'],['เลขชุด'],['จำนวนกลับ'],['ยอดรวม',true],['รายละเอียด']],[]);
+  const {table,body}=buildTable([['อันดับ'],['เลขชุด'],['จำนวนกลับ'],['รหัสจริง',true],['ยอดรวม',true],['รายละเอียด']],[]);
   state.rows.forEach((g,i)=>{
-    const tr=el('tr');tr.append(el('td',i+1),el('td',g.code),el('td',`${g.turns} กลับ`),el('td',num(g.total),'num'));
+    const actualCount=g.parts.filter(r=>r.quantity>0).length;
+    const tr=el('tr');tr.append(el('td',i+1),el('td',g.code),el('td',`${g.turns} กลับ`),el('td',`${actualCount}/${g.turns}`,'num'),el('td',num(g.total),'num'));
     const cell=el('td'),btn=el('button','ดูรหัส');btn.type='button';btn.addEventListener('click',()=>showDetails(g.code));
     cell.append(btn);tr.append(cell);body.append(tr);
   });
-  if(!state.rows.length){const tr=el('tr'),td=el('td','ไม่มีรายการ F กลุ่ม 6 กลับ / 3 กลับ ในรอบที่เลือก');td.colSpan=5;tr.append(td);body.append(tr);}
+  if(!state.rows.length){const tr=el('tr'),td=el('td','ไม่มีรายการ F กลุ่ม 6 กลับ / 3 กลับ ในรอบที่เลือก');td.colSpan=6;tr.append(td);body.append(tr);}
   root.append(table);$('summaryMeta').textContent=`${num(state.rows.length)} ชุด · เฉพาะหมวด F`;
 }
 function makeDetailTable(g){
